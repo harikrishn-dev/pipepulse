@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 440" width="1160" height="440">
+  <rect width="1160" height="440" fill="#090d16" rx="14"/>
+  <text x="580" y="36" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Roboto, sans-serif" font-size="20" font-weight="700">PipePulse — Verified Medallion ETL &amp; Statistical Drift Telemetry</text>
+  <rect x="28" y="58" width="540" height="334" fill="#161f32" stroke="#233046" rx="12"/>
+  <text x="298" y="86" text-anchor="middle" fill="#f1f5f9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">Statistical Drift Monitor (DRIFT_DETECTED · 3 Severe Features)</text>
+  <text x="148" y="128" text-anchor="end" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12">discount_pct</text>
+  <rect x="158" y="114" width="330" height="22" fill="#f43f5e" rx="4"/>
+  <text x="496" y="130" fill="#f1f5f9" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700">10.795</text>
+  <text x="148" y="172" text-anchor="end" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12">unit_price</text>
+  <rect x="158" y="158" width="95" height="22" fill="#f43f5e" rx="4"/>
+  <text x="261" y="174" fill="#f1f5f9" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700">2.047 (p&lt;0.001)</text>
+  <text x="148" y="216" text-anchor="end" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12">payment_method</text>
+  <rect x="158" y="202" width="78" height="22" fill="#f43f5e" rx="4"/>
+  <text x="244" y="218" fill="#f1f5f9" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700">1.659 (upi→cod)</text>
+  <text x="148" y="260" text-anchor="end" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12">net_amount</text>
+  <rect x="158" y="246" width="22" height="22" fill="#f59e0b" rx="4"/>
+  <text x="188" y="262" fill="#f1f5f9" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700">0.209 (WARN)</text>
+  <text x="148" y="304" text-anchor="end" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12">region</text>
+  <rect x="158" y="290" width="14" height="22" fill="#f59e0b" rx="4"/>
+  <text x="180" y="306" fill="#f1f5f9" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700">0.124 (WARN)</text>
+  <text x="148" y="348" text-anchor="end" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12">quantity / category</text>
+  <rect x="158" y="334" width="6" height="22" fill="#10b981" rx="3"/>
+  <text x="172" y="350" fill="#10b981" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700">0.013 / 0.024 (STABLE)</text>
+
+  <rect x="592" y="58" width="540" height="334" fill="#161f32" stroke="#233046" rx="12"/>
+  <text x="862" y="86" text-anchor="middle" fill="#f1f5f9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">Medallion Lakehouse Layer Counts (3 Seeded Batches)</text>
+  <line x1="640" y1="120" x2="640" y2="335" stroke="#334155"/>
+  <line x1="640" y1="335" x2="1105" y2="335" stroke="#334155"/>
+  <rect x="678" y="140" width="72" height="195" fill="#d97706" rx="5"/>
+  <text x="714" y="132" text-anchor="middle" fill="#f1f5f9" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">390</text>
+  <text x="714" y="356" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="12">Bronze Raw</text>
+  <rect x="786" y="143.5" width="72" height="191.5" fill="#38bdf8" rx="5"/>
+  <text x="822" y="135" text-anchor="middle" fill="#f1f5f9" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">383</text>
+  <text x="822" y="356" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="12">Silver Clean</text>
+  <rect x="894" y="325" width="72" height="10" fill="#f43f5e" rx="3"/>
+  <text x="930" y="317" text-anchor="middle" fill="#f43f5e" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">7</text>
+  <text x="930" y="356" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="12">Quarantine</text>
+  <rect x="1002" y="143.5" width="72" height="191.5" fill="#10b981" rx="5"/>
+  <text x="1038" y="135" text-anchor="middle" fill="#f1f5f9" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">383</text>
+  <text x="1038" y="356" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="12">Gold Facts</text>
+  <text x="580" y="420" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11.5">8/8 automated tests passed · Total Gold Net Revenue: INR 3,451,918.90 · 100% Idempotent SHA-256 Deduplication · Avg Batch Latency ~5 ms</text>
+</svg>
