@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PipePulse — Medallion ETL, Data Contracts &amp; Drift Observability</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">PipePulse</div>
+          <div class="brand-sub">DataOps &amp; Drift Console</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-view="pipeline">Medallion Pipeline &amp; Lineage</button>
+        <button class="nav-btn" data-view="quarantine">Data Contracts &amp; Quarantine</button>
+        <button class="nav-btn" data-view="drift">Statistical Drift Monitor</button>
+        <button class="nav-btn" data-view="marts">Gold Star-Schema SQL Marts</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="pill-ok" id="health-status">Warehouse Healthy · v1.0.0</div>
+        <a href="/docs" target="_blank" class="link-muted">OpenAPI / Swagger Docs →</a>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="header">
+        <div>
+          <h1 id="view-title">Medallion Pipeline &amp; Lineage</h1>
+          <p id="view-sub">Idempotent Bronze → Silver → Gold ETL with SHA-256 deduplication, YAML contracts, and PSI/KS drift checks.</p>
+        </div>
+        <div class="header-actions">
+          <select id="sim-profile" class="input-sm">
+            <option value="clean_baseline">Profile: Clean Baseline</option>
+            <option value="dirty_upstream">Profile: Dirty Upstream Defects</option>
+            <option value="drifted_shift">Profile: Price &amp; COD Drift</option>
+          </select>
+          <button class="btn-primary" id="ingest-btn">+ Ingest Live Batch</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-pipeline">
+        <div class="kpi-row">
+          <div class="kpi"><div class="kpi-lbl">Bronze Raw Rows</div><div class="kpi-val" id="k-bronze">--</div><div class="kpi-sub">SHA-256 deduplicated landing</div></div>
+          <div class="kpi"><div class="kpi-lbl">Silver Conformed</div><div class="kpi-val" id="k-silver">--</div><div class="kpi-sub">Contract-validated records</div></div>
+          <div class="kpi"><div class="kpi-lbl">Quarantined (DLQ)</div><div class="kpi-val warn-text" id="k-quarantine">--</div><div class="kpi-sub">Isolated schema/rule defects</div></div>
+          <div class="kpi"><div class="kpi-lbl">Gold Net Revenue</div><div class="kpi-val ok-text" id="k-rev">--</div><div class="kpi-sub" id="k-dims">0 dims · 0 batches</div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Interactive Medallion Lineage DAG</h2><span class="meta">Live row counts across warehouse layers</span></div>
+          <div id="lineage-svg-wrap"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Pipeline Batch Execution History</h2><span class="meta" id="ingest-msg">Idempotent incremental batch runs</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Batch Label</th><th>Source</th><th>Raw</th><th>Deduped</th><th>Silver</th><th>Quarantined</th><th>Status</th><th>Duration</th></tr>
+              </thead>
+              <tbody id="batches-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-quarantine">
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-head"><h2>Active YAML Data Contract</h2><span class="badge badge-ok" id="contract-ver">v1.0</span></div>
+            <pre id="contract-yaml" class="code-box"></pre>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>Dead-Letter Quarantine Inspector</h2><span class="meta">Exact failing rule diagnostics per row</span></div>
+            <div id="quarantine-list" class="stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-drift">
+        <div class="panel">
+          <div class="panel-head"><h2>Statistical Feature Drift &amp; Volume Anomaly Monitor</h2><span class="meta">PSI + Two-Sample Kolmogorov-Smirnov (SciPy)</span></div>
+          <div class="controls-bar">
+            <label>Baseline Batch<select id="drift-base"></select></label>
+            <label>Target Batch<select id="drift-target"></select></label>
+            <button class="btn-primary" id="run-drift-btn">Run Drift Analysis</button>
+          </div>
+          <div id="drift-banner" class="banner hidden"></div>
+          <div class="table-wrap" style="margin-top:14px;">
+            <table>
+              <thead>
+                <tr><th>Feature</th><th>Type</th><th>PSI</th><th>KS Stat</th><th>p-value</th><th>Baseline → Target</th><th>Status</th></tr>
+              </thead>
+              <tbody id="drift-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-marts">
+        <div class="panel">
+          <div class="panel-head"><h2>Daily Rolling 3-Day Revenue &amp; Cumulative Totals</h2><span class="meta">SQL CTE + Window Functions (AVG/SUM/LAG OVER)</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Order Date</th><th>Orders</th><th>Daily Revenue</th><th>AOV</th><th>3-Day Rolling Avg</th><th>Cumulative Revenue</th><th>DoD Delta</th></tr></thead>
+              <tbody id="mart-daily-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-head"><h2>Top Categories by Region (RANK OVER)</h2></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Region</th><th>Rank</th><th>Category</th><th>Orders</th><th>Net Revenue</th><th>Share</th></tr></thead>
+                <tbody id="mart-cat-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>Top Customers RFM (NTILE / ROW_NUMBER)</h2></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Rank</th><th>Customer</th><th>Tier</th><th>Orders</th><th>Monetary</th><th>Quartile</th></tr></thead>
+                <tbody id="mart-rfm-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
