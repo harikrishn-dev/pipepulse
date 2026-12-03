@@ -1,0 +1,50 @@
+contract_name: orders_raw_v1
+version: "1.0"
+owner: data-platform-team
+description: >
+  Declarative data contract governing inbound e-commerce order events before promotion
+  from Bronze raw landing to Silver conformed tables and Gold star-schema marts.
+
+required_columns:
+  - order_id
+  - customer_id
+  - customer_tier
+  - product_sku
+  - category
+  - region
+  - quantity
+  - unit_price
+  - discount_pct
+  - payment_method
+  - order_timestamp
+
+rules:
+  unique_key: order_id
+  non_null_columns:
+    - order_id
+    - customer_id
+    - product_sku
+    - category
+    - region
+    - quantity
+    - unit_price
+    - order_timestamp
+  allowed_values:
+    customer_tier: ["standard", "plus", "enterprise"]
+    category: ["electronics", "apparel", "home", "fitness", "books"]
+    region: ["north", "south", "east", "west", "central"]
+    payment_method: ["upi", "card", "netbanking", "cod"]
+  numeric_bounds:
+    quantity:
+      min: 1
+      max: 100
+    unit_price:
+      min: 1.0
+      max: 250000.0
+    discount_pct:
+      min: 0.0
+      max: 60.0
+
+quality_thresholds:
+  max_quarantine_rate: 0.15
+  max_null_rate: 0.05
